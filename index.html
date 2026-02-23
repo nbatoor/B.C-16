@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: lightblue;
+        }
+
+        .box {
+            background-color: white;
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: rgba(29, 111, 29, 0.608);
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>School Example</h2>
+        <button onclick="showInfo()">Click Me</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Parent class
+        class Animal {
+            constructor(name) {
+                this.name = name;
+            }
+
+            speak() {
+                return this.name + " makes a sound.";
+            }
+
+            // Static method
+            static info() {
+                return "Animals are living things.";
+            }
+        }
+
+        // Child class (inherits from Animal)
+        class Dog extends Animal {
+            constructor(name, color) {
+                super(name); // get name from Animal
+                this.color = color;
+            }
+
+            showDog() {
+                return this.name + " is " + this.color + " and says Woof!";
+            }
+        }
+
+        function showInfo() {
+            let myDog = new Dog("Buddy", "brown");
+
+            let message = "";
+            message += Animal.info() + "<br><br>"; // static method
+            message += myDog.speak() + "<br>";     // parent method
+            message += myDog.showDog();            // child method
+
+            document.getElementById("output").innerHTML = message;
+        }
+    </script>
+
+</body>
+</html>
